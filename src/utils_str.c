@@ -6,11 +6,11 @@
 /*   By: zzouhri <zzouhri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 17:11:49 by ykhaldou          #+#    #+#             */
-/*   Updated: 2026/12/10 23:48:04 by zzouhri          ###   ########.fr       */
+/*   Updated: 2026/12/11 18:19:40 by ykhaldou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/push_swap.h"
+#include "../include/push_swap.h"
 
 size_t	ft_strlen(char *str)
 {
@@ -67,7 +67,7 @@ int	ft_strncmp(char *s1, char *s2, size_t n)
 
 void	ft_bzero(void *ptr, size_t n)
 {
-	size_t	i;
+	size_t			i;
 	unsigned char	*ptrtemp;
 
 	i = 0;

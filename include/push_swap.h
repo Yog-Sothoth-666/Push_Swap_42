@@ -6,7 +6,7 @@
 /*   By: zzouhri <zzouhri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 17:01:15 by ykhaldou          #+#    #+#             */
-/*   Updated: 2026/12/11 15:37:50 by zzouhri          ###   ########.fr       */
+/*   Updated: 2026/12/11 18:27:03 by ykhaldou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,6 +65,11 @@ typedef struct s_stack
 
 /* Yahya */
 size_t	ft_strlen(char *str);
+int		ft_strncmp(char *s1, char *s2, size_t n);
+int		ft_strcmp(char *s1, char *s2);
+void	ft_bzero(void *ptr, size_t n);
+int		parse_args(int ac, char **av, int **values, int *opts);
+void	error_exit(int *values, t_stack *a, t_stack *b);
 /* ----- */
 
 /* Ziad */
