@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils_str.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykhaldou <ykhaldou@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: zzouhri <zzouhri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 17:11:49 by ykhaldou          #+#    #+#             */
-/*   Updated: 2026/12/10 17:59:42 by ykhaldou         ###   ########.fr       */
+/*   Updated: 2026/12/10 23:48:04 by zzouhri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,6 +65,18 @@ int	ft_strncmp(char *s1, char *s2, size_t n)
 	return (0);
 }
 
-void	ft_bzero(void *ptr, size_t n);
+void	ft_bzero(void *ptr, size_t n)
+{
+	size_t	i;
+	unsigned char	*ptrtemp;
+
+	i = 0;
+	ptrtemp = (unsigned char *)ptr;
+	while (i < n)
+	{
+		ptrtemp[i] = '\0';
+		i++;
+	}
+}
 
 // remember to add prots to header
