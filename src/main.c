@@ -6,11 +6,13 @@
 /*   By: ykhaldou <ykhaldou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 18:10:08 by ykhaldou          #+#    #+#             */
-/*   Updated: 2026/12/11 18:38:46 by ykhaldou         ###   ########.fr       */
+/*   Updated: 2026/12/11 22:37:58 by ykhaldou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/push_swap.h"
+
+void	error_exit(int *values, t_stack *a, t_stack *b);
 
 int	main(int ac, char **av)
 {
