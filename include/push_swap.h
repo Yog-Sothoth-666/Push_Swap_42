@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykhaldou <ykhaldou@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: zzouhri <zzouhri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 17:01:15 by ykhaldou          #+#    #+#             */
-/*   Updated: 2026/12/10 17:25:55 by ykhaldou         ###   ########.fr       */
+/*   Updated: 2026/12/11 15:37:50 by zzouhri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,6 +69,24 @@ size_t	ft_strlen(char *str);
 
 /* Ziad */
 
+/*stack.c*/
+t_node	*node_new(int value);
+void	stack_push(t_stack *s, t_node *node);
+t_node	*stack_pop(t_stack *s);
+void	stack_add_bottom(t_stack *s, t_node *node);
+void	stack_clear(t_stack *s);
+
+/*stack_ops.c*/
+void	stack_swap(t_stack *s);
+void	stack_rotate(t_stack *s);
+void	stack_rrotate(t_stack *s);
+int		stack_get(t_stack *s, int i);
+int		stack_copy(t_stack *dst, t_stack *src);
+
+/*stack_query.c*/
+int		stack_is_sorted(t_stack *s);
+int		stack_min_index(t_stack *s);
+int		stack_max_index(t_stack *s);
 /* ----- */
 
 #endif
