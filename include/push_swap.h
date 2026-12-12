@@ -6,7 +6,7 @@
 /*   By: ykhaldou <ykhaldou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 17:01:15 by ykhaldou          #+#    #+#             */
-/*   Updated: 2026/12/11 22:44:42 by ykhaldou         ###   ########.fr       */
+/*   Updated: 2026/12/12 18:52:06 by ykhaldou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,27 +17,13 @@
 # include <unistd.h>
 # include <limits.h>
 
-/* op codes */
-# define OP_SA 0
-# define OP_SB 1
-# define OP_SS 2
-# define OP_PA 3
-# define OP_PB 4
-# define OP_RA 5
-# define OP_RB 6
-# define OP_RR 7
-# define OP_RRA 8
-# define OP_RRB 9
-# define OP_RRR 10
-# define OP_COUNT 11
-
-/* opts[0]: chosen strategy */
+/* ps->strategy: chosen strategy */
 # define STRAT_ADAPTIVE 0
 # define STRAT_SIMPLE 1
 # define STRAT_MEDIUM 2
 # define STRAT_COMPLEX 3
 
-/* opts[2]: complexity class used */
+/* ps->class: complexity class */
 # define CLASS_N2 0
 # define CLASS_NSQRTN 1
 # define CLASS_NLOGN 2
@@ -50,9 +36,27 @@
 #  define CHUNK_DEN 2
 # endif
 
+/* op codes */
+typedef enum e_op
+{
+	OP_SA,
+	OP_SB,
+	OP_SS,
+	OP_PA,
+	OP_PB,
+	OP_RA,
+	OP_RB,
+	OP_RR,
+	OP_RRA,
+	OP_RRB,
+	OP_RRR,
+	OP_COUNT
+}	t_op;
+
 typedef struct s_node
 {
 	int				value;
+	int				index;
 	struct s_node	*next;
 	struct s_node	*prev;
 }	t_node;
@@ -63,17 +67,28 @@ typedef struct s_stack
 	int		size;
 }	t_stack;
 
+typedef struct s_ps
+{
+	t_stack			a;
+	t_stack			b;
+	int				strategy;
+	int				bench;
+	int				class;
+	int				silent;
+	int				counts[OP_COUNT];
+	unsigned long	inversions;
+	unsigned long	pairs;
+}	t_ps;
+
 /* Yahya */
 size_t	ft_strlen(char *str);
 int		ft_strncmp(char *s1, char *s2, size_t n);
 int		ft_strcmp(char *s1, char *s2);
 void	ft_bzero(void *ptr, size_t n);
-void	error_exit(int *values, t_stack *a, t_stack *b);
-/* parsiing */
+void	error_exit(t_ps *ps);
+/* parsing */
 
-int		parse_args(int ac, char **av, int **values, int *opts);
-int		count_words(char *av);
-
+int		parse_args(int ac, char **av, t_ps *ps, int allow_flags);
 
 /* ----- */
 
