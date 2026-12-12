@@ -6,7 +6,7 @@
 /*   By: ykhaldou <ykhaldou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 17:01:15 by ykhaldou          #+#    #+#             */
-/*   Updated: 2026/12/12 18:52:06 by ykhaldou         ###   ########.fr       */
+/*   Updated: 2026/12/12 20:46:26 by ykhaldou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,8 +86,6 @@ int		ft_strncmp(char *s1, char *s2, size_t n);
 int		ft_strcmp(char *s1, char *s2);
 void	ft_bzero(void *ptr, size_t n);
 void	error_exit(t_ps *ps);
-/* parsing */
-
 int		parse_args(int ac, char **av, t_ps *ps, int allow_flags);
 
 /* ----- */

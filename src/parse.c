@@ -6,118 +6,83 @@
 /*   By: ykhaldou <ykhaldou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 18:30:03 by ykhaldou          #+#    #+#             */
-/*   Updated: 2026/12/11 22:33:53 by ykhaldou         ###   ########.fr       */
+/*   Updated: 2026/12/12 21:02:43 by ykhaldou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/push_swap.h"
 
-static int	parse_word(char **av, int *vn)
-{
-	char	*s;
-	long	n;
-	int		sign;
+static int	parse_number(char **s_num, int	*num);
 
-	s = *av;
-	n = 0;
-	sign = 1;
-	if (*s == '-')
-		sign = -1;
-	if (*s == '-' || *s == '+')
-		s++;
-	while (*s >= '0' && *s <= '9')
-		{
-			n = n * 10 + (*s - '0');
-			if ((n * sign) > INT_MAX || (n * sign) < INT_MIN)
-				return (0);
-			s++;
-		}
-	if (*s != ' ' && *s != '\0')
-		return (0);
-	*vn = n * sign;
-	*av = s;
-	return (1);
-}
-
-static int	read_word(char *av, int *values, int *n)
+static int	read_number(char *str, t_ps *ps)
 {
-	while (*av)
+	int	added;
+	int	num;
+	t_node *node;
+
+	added = 0;
+	num = 0;
+	while (*str)
 	{
-		while (*av == ' ')
-			av++;
-		if (!*av)
+		while (*str == ' ')
+			str++;
+		if (!*str)
 			break ;
-		if (!parse_word(&av, &values[*n]))
+		if (!parse_number(&str, &num))
 			return (0);
-		(*n)++;
+		if (is_duplicate(&ps->a, num))
+			return (0);
+		node = node_new(num);
+		if (!node)
+			return (0);
+		stack_add_bottom(&ps->a, node);
+		added++;
 	}
-	return (1);
+	return (added > 0);
 }
 
-static int	fill_pass(int ac, char **av, int *values)
+static int	read_flag(char *flag, t_ps *ps, int	*seen)
 {
-	int	n;
-	int	i;
+	int strat;
 
-	n = 0;
-	i = 1;
-	while (i < ac)
+	strat = -1;
+	if (ft_strcmp(flag, "--bench") == 0)
 	{
-		if (!(av[i][0] == '-' && av[i][1] == '-'))
-		{
-			if (!read_word(av[i], values, &n))
-				return (0);
-		}
-		i++;
+		ps->bench = 1;
+		return (1);
 	}
+	if (ft_strcmp(flag, "--simple") == 0)
+		strat = STRAT_SIMPLE;
+	else if (ft_strcmp(flag, "--medium") == 0)
+		strat = STRAT_MEDIUM;
+	else if (ft_strcmp(flag, "--complex") == 0)
+		strat = STRAT_COMPLEX;
+	else if (ft_strcmp(flag, "--adaptive") == 0)
+		strat = STRAT_ADAPTIVE;
+	if (strat == -1 || *seen == 1)
+		return (0);
+	*seen = 1;
+	ps->strategy = strat;
 	return (1);
 }
 
-static int	count_pass(int ac, char **av, int *opts)
+int	parse_args(int ac, char **av, t_ps *ps, int allow_flags)
 {
-	int	n;
-	int	words;
-	int	seen;
 	int	i;
+	int	seen;
 
-	n = 0;
-	seen = 0;
 	i = 1;
+	seen = 0;
 	while (i < ac)
 	{
 		if (av[i][0] == '-' && av[i][1] == '-')
-			{
-				if (!read_flag(av[i], opts, &seen))
-					return (-1);
-			}
-		else
 		{
-			words = count_words(av[i]);
-			if (words == 0)
-				return (-1);
-			n += words;
+			if (!allow_flags && !read_flag(av[i], ps, &seen))
+				error_exit(ps);
 		}
+		else if (!read_number(av[i], ps))
+			error_exit(ps);
 		i++;
 	}
-	return (n);
-}
-
-int	parse_args(int ac, char **av, int **values, int *opts)
-{
-	int	n;
-
-	*values = NULL;
-	n = count_pass(ac, av, opts);
-	if (n <= 0)
-		return (n);
-	*values = malloc(sizeof(int) * n);
-	if (!*values)
-		return (-1);
-	if (!fill_pass(ac, av, *values) || has_duplicates(*values, n))
-	{
-		free(*values);
-		*values = NULL;
-		return (-1);
-	}
-	return (n);
+	return (ps->a.size);
 }
