@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykhaldou <ykhaldou@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: zzouhri <zzouhri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 18:30:03 by ykhaldou          #+#    #+#             */
-/*   Updated: 2026/12/13 13:41:16 by ykhaldou         ###   ########.fr       */
+/*   Updated: 2026/12/13 21:57:08 by zzouhri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,26 +33,26 @@ static int	parse_number(char **str, int *num)
 {
 	int		sign;
 	char	*s;
+	long ln;
 
 	sign = 1;
-	*num = 0;
+	ln = 0;
 	s = *str;
 	if (*s == '-')
 		sign = -1;
 	if (*s == '-' || *s == '+')
 		s++;
-	if (*s < '0' && *s > '9')
+	if (*s < '0' || *s > '9')
 		return (0);
 	while (*s >= '0' && *s <= '9')
 	{
-		*num = *num * 10 + (*s - '0');
-		if (*num > INT_MAX || *num < INT_MIN)
+		ln = ln * 10 + (*s - '0');
+		if (sign * ln > INT_MAX || ln * sign < INT_MIN)
 			return (0);
 		s++;
 	}
 	*str = s;
-	if (sign == -1)
-		*num = sign * *num;
+	*num = ln * sign;
 	if (*s == ' ' || *s == '\0')
 		return (1);
 	return (0);
@@ -85,7 +85,7 @@ static int	read_number(char *str, t_ps *ps)
 	return (added > 0);
 }
 
-static int	read_flag(char *flag, t_ps *ps, int	*seen)
+static int	read_flag(char *flag, t_ps *ps, int *seen)
 {
 	int strat;
 
