@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils_str.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zzouhri <zzouhri@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: ykhaldou <ykhaldou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 17:11:49 by ykhaldou          #+#    #+#             */
-/*   Updated: 2026/12/11 18:19:40 by ykhaldou         ###   ########.fr       */
+/*   Updated: 2026/12/13 13:33:46 by ykhaldou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,12 +36,9 @@ int	ft_strcmp(char *s1, char *s2)
 		return (0);
 	if (s1 && s2)
 	{
-		while (s1[i] && s2[i])
-		{
-			if (((unsigned char)s1[i] - (unsigned char)s2[i]) != 0)
-				return ((unsigned char)s1[i] - (unsigned char)s2[i]);
+		while (s1[i] && s1[i] == s2[i])
 			i++;
-		}
+		return ((unsigned char)s1[i] - (unsigned char)s2[i]);
 	}
 	return (0);
 }
@@ -55,12 +52,11 @@ int	ft_strncmp(char *s1, char *s2, size_t n)
 		return (0);
 	if (s1 && s2)
 	{
-		while (i < n && (s1[i] && s2[i]))
-		{
-			if (((unsigned char)s1[i] - (unsigned char)s2[i]) != 0)
-				return ((unsigned char)s1[i] - (unsigned char)s2[i]);
+		while (s1[i] && s1[i] == s2[i] && i < n)
 			i++;
-		}
+		if (i == n)
+			return (0);
+		return ((unsigned char)s1[i] - (unsigned char)s2[i]);
 	}
 	return (0);
 }

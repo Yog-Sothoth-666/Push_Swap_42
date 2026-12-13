@@ -91,6 +91,9 @@ int		parse_args(int ac, char **av, t_ps *ps, int allow_flags);
 /* ----- */
 
 /* Ziad */
+void	ft_putstr_fd(const char *s, int fd);
+void	ft_putnbr_fd(long n, int fd);
+// you id not add these nto the header
 
 /*stack.c*/
 t_node	*node_new(int value);

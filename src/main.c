@@ -12,17 +12,6 @@
 
 #include "../include/push_swap.h"
 
-void	error_exit(t_ps *ps)
-{
-	if (ps)
-	{
-		stack_clear(&ps->a);
-		stack_clear(&ps->b);
-	}
-	write(2, "Error\n", 6);
-	exit(1);
-}
-
 int	main(int ac, char **av)
 {
 	t_ps	ps;

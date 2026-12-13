@@ -1,3 +1,4 @@
 tests/
 obj/
-
+tmp
+ps
