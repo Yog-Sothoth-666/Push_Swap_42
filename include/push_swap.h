@@ -6,7 +6,7 @@
 /*   By: zzouhri <zzouhri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 17:01:15 by ykhaldou          #+#    #+#             */
-/*   Updated: 2026/12/14 17:06:26 by zzouhri          ###   ########.fr       */
+/*   Updated: 2026/12/14 18:32:53 by zzouhri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,12 +117,8 @@ int		stack_max_index(t_stack *s);
 
 /*ops*/
 void	op_apply(t_stack *a, t_stack *b, t_op op);
-static void	op_apply_push_swap(t_stack *a, t_stack *b, t_op op);
-static void	op_apply_rotate(t_stack *a, t_stack *b, t_op op);
 
 /*ops_emit*/
-static int	double_normalise(int da, int db, t_op op);
-static int	normalise(t_stack *a, t_stack *b, t_op op);
 void	do_op(t_ps *ps, t_op op);
 
 /*ops_names*/
