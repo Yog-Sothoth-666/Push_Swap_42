@@ -15,7 +15,7 @@
 static int	is_duplicate(t_stack *a, int num)
 {
 	t_node	*node;
-	int	i;
+	int		i;
 
 	i = 0;
 	node = a->top;
@@ -33,7 +33,7 @@ static int	parse_number(char **str, int *num)
 {
 	int		sign;
 	char	*s;
-	long ln;
+	long	ln;
 
 	sign = 1;
 	ln = 0;
@@ -60,9 +60,9 @@ static int	parse_number(char **str, int *num)
 
 static int	read_number(char *str, t_ps *ps)
 {
-	int	added;
-	int	num;
-	t_node *node;
+	int		added;
+	int		num;
+	t_node	*node;
 
 	added = 0;
 	num = 0;
@@ -87,7 +87,7 @@ static int	read_number(char *str, t_ps *ps)
 
 static int	read_flag(char *flag, t_ps *ps, int *seen)
 {
-	int strat;
+	int	strat;
 
 	strat = -1;
 	if (ft_strcmp(flag, "--bench") == 0)

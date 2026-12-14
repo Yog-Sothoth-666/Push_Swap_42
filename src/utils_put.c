@@ -15,21 +15,21 @@
 void	ft_putstr_fd(const char *s, int fd)
 {
 	ssize_t	i;
-	
+
 	i = 0;
 	if (s)
 	{
 		while (s[i])
 		{
-			write(fd,&s[i],1);
-			i++;	
+			write(fd, &s[i], 1);
+			i++;
 		}
 	}
 }
 
 void	ft_putnbr_fd(long n, int fd)
 {
-	char	c;
+	char c;
 
 	if (n < 0)
 	{

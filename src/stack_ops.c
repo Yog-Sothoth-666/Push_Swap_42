@@ -12,7 +12,7 @@
 
 #include "../include/push_swap.h"
 
-void	stack_swap(t_stack	*s)
+void	stack_swap(t_stack *s)
 {
 	t_node	*top1;
 	t_node	*top2;

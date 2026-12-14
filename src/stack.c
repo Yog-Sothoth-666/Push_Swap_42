@@ -80,10 +80,10 @@ void	stack_add_bottom(t_stack *s, t_node *node)
 	s->size++;
 }
 
-//use size > 0 instead of NULL cause ring have no null
-//save the next top before freeing the current one
-//remember that empty stacks are null
-//installi tekken
+// use size > 0 instead of NULL cause ring have no null
+// save the next top before freeing the current one
+// remember that empty stacks are null
+// installi tekken
 
 void	stack_clear(t_stack *s)
 {
@@ -92,7 +92,7 @@ void	stack_clear(t_stack *s)
 	while (s->size > 0)
 	{
 		next = s->top->next;
-		free (s->top);
+		free(s->top);
 		s->top = next;
 		s->size--;
 	}

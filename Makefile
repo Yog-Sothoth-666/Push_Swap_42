@@ -12,8 +12,11 @@ $(NAME): $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 
 $(OBJ_DIR)%.o: $(SRC_DIR)%.c include/push_swap.h
-	mkdir $(OBJ_DIR)
+	mkdir -p $(OBJ_DIR)
 	$(CC) $(CFLAGS) -c $< -o $@
+
+d: CFLAGS += -g3 -O0
+d: re
 
 clean:
 	rm -rf $(OBJ_DIR)
@@ -23,4 +26,4 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: clean
+.PHONY: clean d
