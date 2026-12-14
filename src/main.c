@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykhaldou <ykhaldou@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: zzouhri <zzouhri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 18:10:08 by ykhaldou          #+#    #+#             */
-/*   Updated: 2026/12/14 13:03:12 by ykhaldou         ###   ########.fr       */
+/*   Updated: 2026/12/14 19:29:10 by zzouhri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,55 @@ void	print_parse(t_ps ps)
 	printf("class : %d\n", ps.class);
 }
 
+static void	show(char *name, t_stack *s)
+{
+	t_node	*n;
+	int		i;
+
+	printf("%s:", name);
+	n = s->top;
+	i = 0;
+	while (i < s->size)
+	{
+		printf(" %d(r%d)", n->value, n->index);
+		n = n->next;
+		i++;
+	}
+	printf("\n");
+}
+
+static void	test_ops(t_ps *ps)
+{
+	char	l1[] = "rrr\n";
+	char	l2[] = "sa \n";
+	char	l3[] = "SA\n";
+	char	l4[] = "";
+
+	setvbuf(stdout, NULL, _IONBF, 0);
+	printf("--- ops ---\n");
+	do_op(ps, OP_PA);
+	do_op(ps, OP_PB);
+	do_op(ps, OP_RR);
+	do_op(ps, OP_PB);
+	do_op(ps, OP_RR);
+	do_op(ps, OP_SS);
+	do_op(ps, OP_RRR);
+	do_op(ps, OP_RRB);
+	do_op(ps, OP_SA);
+	do_op(ps, OP_PA);
+	do_op(ps, OP_PA);
+	do_op(ps, OP_PA);
+	show("a", &ps->a);
+	show("b", &ps->b);
+	printf("total %d\n", count_total(ps->counts));
+	printf("ra %d rr %d\n", ps->counts[OP_RA], ps->counts[OP_RR]);
+	ps->silent = 1;
+	do_op(ps, OP_PB);
+	ps->silent = 0;
+	printf("total %d\n", count_total(ps->counts));
+	printf("parse: %d %d %d %d\n",
+		op_parse(l1), op_parse(l2), op_parse(l3), op_parse(l4));
+}
 int	main(int ac, char **av)
 {
 	t_ps	ps;
@@ -44,7 +93,10 @@ int	main(int ac, char **av)
 	if (ps.a.size == 0)
 		return (0);
 	// temp printing to verify parsing
+	set_ranks(&ps);
 	print_parse(ps);
+	printf("inversions %lu / pairs %lu\n", ps.inversions, ps.pairs);
+	test_ops(&ps);
 
 	stack_clear(&ps.a);
 	stack_clear(&ps.b);

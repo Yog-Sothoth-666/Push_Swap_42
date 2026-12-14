@@ -6,7 +6,7 @@
 /*   By: zzouhri <zzouhri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 15:03:02 by zzouhri           #+#    #+#             */
-/*   Updated: 2026/12/14 15:33:49 by zzouhri          ###   ########.fr       */
+/*   Updated: 2026/12/14 18:34:56 by zzouhri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@ static int	double_normalise(int da, int db, t_op op)
 		return (op - 1);
 	if (!da && !db)
 		return (-1);
+	return (-1);
 }
 
 static int	normalise(t_stack *a, t_stack *b, t_op op)

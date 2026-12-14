@@ -6,13 +6,13 @@
 /*   By: zzouhri <zzouhri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 15:19:35 by zzouhri           #+#    #+#             */
-/*   Updated: 2026/12/14 17:02:21 by zzouhri          ###   ########.fr       */
+/*   Updated: 2026/12/14 18:39:13 by zzouhri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/push_swap.h"
 
-const char	*op_name(t_op op)
+char	*op_name(t_op op)
 {
 	if (op == OP_PA)
 		return ("pa");
