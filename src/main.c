@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykhaldou <ykhaldou@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: zzouhri <zzouhri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 18:10:08 by ykhaldou          #+#    #+#             */
-/*   Updated: 2026/12/16 11:17:53 by ykhaldou         ###   ########.fr       */
+/*   Updated: 2026/12/16 19:19:20 by zzouhri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ static void	show(char *name, t_stack *s)
 	printf("\n");
 }
 
-static void	test_ops(t_ps *ps)
+/*static void	test_ops(t_ps *ps)
 {
 	char	l1[] = "rrr\n";
 	char	l2[] = "sa \n";
@@ -81,7 +81,7 @@ static void	test_ops(t_ps *ps)
 	printf("total %d\n", count_total(ps->counts));
 	printf("parse: %d %d %d %d\n",
 		op_parse(l1), op_parse(l2), op_parse(l3), op_parse(l4));
-}
+}*/
 int	main(int ac, char **av)
 {
 	t_ps	ps;
@@ -98,7 +98,9 @@ int	main(int ac, char **av)
 	pick_class(&ps);
 	print_parse(ps);
 	printf("inversions %lu / pairs %lu\n", ps.inversions, ps.pairs);
-	test_ops(&ps);
+	//test_ops(&ps);
+	strat_chunk(&ps);
+	show("THIS IS A :",&ps.a);
 
 	stack_clear(&ps.a);
 	stack_clear(&ps.b);

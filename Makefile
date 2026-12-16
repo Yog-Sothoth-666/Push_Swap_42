@@ -3,8 +3,8 @@ CC      := cc
 CFLAGS  := -Wall -Wextra -Werror
 SRC_DIR := src/
 OBJ_DIR := obj/
-SRCS    := src/main.c src/parse_utils.c src/parse.c src/stack.c  src/stack_ops.c  src/stack_query.c  src/utils_put.c  src/utils_str.c  src/ops_apply.c src/ops_emit.c src/ops_names.c src/ranks.c
-OBJS    := obj/main.o obj/parse_utils.o obj/parse.o obj/stack.o  obj/stack_ops.o  obj/stack_query.o  obj/utils_put.o  obj/utils_str.o  obj/ops_apply.o obj/ops_emit.o obj/ops_names.o obj/ranks.o
+SRCS    := src/main.c src/parse_utils.c src/parse.c src/stack.c  src/stack_ops.c  src/stack_query.c  src/utils_put.c  src/utils_str.c  src/ops_apply.c src/ops_emit.c src/ops_names.c src/ranks.c src/strat_chunk.c
+OBJS    := obj/main.o obj/parse_utils.o obj/parse.o obj/stack.o  obj/stack_ops.o  obj/stack_query.o  obj/utils_put.o  obj/utils_str.o  obj/ops_apply.o obj/ops_emit.o obj/ops_names.o obj/ranks.o obj/strat_chunk.o
 
 all: $(NAME)
 

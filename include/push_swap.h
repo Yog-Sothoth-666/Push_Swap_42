@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykhaldou <ykhaldou@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: zzouhri <zzouhri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 17:01:15 by ykhaldou          #+#    #+#             */
-/*   Updated: 2026/12/16 11:17:19 by ykhaldou         ###   ########.fr       */
+/*   Updated: 2026/12/16 18:51:46 by zzouhri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -125,5 +125,7 @@ int	count_total(int *counts);
 /*ops_names but bonus (installi tekken)*/
 int	op_parse(char *line);
 void	set_ranks(t_ps *ps);
+/*chunk sliding lil bro*/
+void strat_chunk(t_ps *ps);
 
 #endif
