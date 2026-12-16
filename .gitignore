@@ -1,4 +1,5 @@
 tests/
 obj/
+Sandbox/
 tmp
-Push_Swap
+push_swap

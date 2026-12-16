@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ranks.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zzouhri <zzouhri@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: ykhaldou <ykhaldou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 18:56:24 by zzouhri           #+#    #+#             */
-/*   Updated: 2026/12/14 19:20:34 by zzouhri          ###   ########.fr       */
+/*   Updated: 2026/12/16 10:53:48 by ykhaldou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,34 +31,6 @@ static int	rank_of(t_stack *a, t_node *node)
 	return (rank);
 }
 
-static unsigned long	count_inversions(t_stack *a)
-{
-	unsigned long	total;
-	t_node			*other;
-	t_node			*current;
-	int				i;
-	int				j;
-
-	total = 0;
-	i = 0;
-	current = a->top;
-	while (i < a->size - 1)
-	{
-		j = i + 1;
-		other = current->next;
-		while (j < a->size)
-		{
-			if (current->value > other->value)
-				total++;
-			j++;
-			other = other->next;
-		}
-		i++;
-		current = current->next;
-	}
-	return (total);
-}
-
 void	set_ranks(t_ps *ps)
 {
 	t_node	*node;
@@ -74,6 +46,30 @@ void	set_ranks(t_ps *ps)
 		i++;
 		node = node->next;
 	}
-	ps->inversions = count_inversions(&ps->a);
-	ps->pairs = (unsigned long)size *(size - 1) / 2;
+}
+
+void	compute_disorder(t_ps *ps)
+{
+	t_node			*i_node;
+	int				i;
+	t_node			*j_node;
+	int				j;
+
+	ps->pairs = (unsigned long)ps->a.size * (ps->a.size - 1) / 2;
+	i = 0;
+	i_node = ps->a.top;
+	while (i < ps->a.size)
+	{
+		j = i + 1;
+		j_node = i_node->next;
+		while (j < ps->a.size)
+		{
+			if (i_node->value > j_node->value)
+				ps->inversions++;
+			j++;
+			j_node = j_node->next;
+		}
+		i++;
+		i_node = i_node->next;
+	}
 }

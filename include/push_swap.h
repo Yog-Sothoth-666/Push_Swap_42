@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zzouhri <zzouhri@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: ykhaldou <ykhaldou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 17:01:15 by ykhaldou          #+#    #+#             */
-/*   Updated: 2026/12/14 19:21:20 by zzouhri          ###   ########.fr       */
+/*   Updated: 2026/12/16 10:59:05 by ykhaldou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,6 +87,7 @@ int		ft_strcmp(char *s1, char *s2);
 void	ft_bzero(void *ptr, size_t n);
 void	error_exit(t_ps *ps);
 int		parse_args(int ac, char **av, t_ps *ps, int allow_flags);
+void	compute_disorder(t_ps *ps);
 
 /* ----- */
 
@@ -113,22 +114,15 @@ int		stack_copy(t_stack *dst, t_stack *src);
 int		stack_is_sorted(t_stack *s);
 int		stack_min_index(t_stack *s);
 int		stack_max_index(t_stack *s);
-/* ----- */
-
 /*ops*/
 void	op_apply(t_stack *a, t_stack *b, t_op op);
-
 /*ops_emit*/
 void	do_op(t_ps *ps, t_op op);
-
 /*ops_names*/
 char	*op_name(t_op op);
 int	count_total(int *counts);
-
 /*ops_names but bonus (installi tekken)*/
 int	op_parse(char *line);
-
-/*indexing (the rest are static inside the file)*/
 void	set_ranks(t_ps *ps);
 
 #endif
