@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zzouhri <zzouhri@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: ykhaldou <ykhaldou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 18:10:08 by ykhaldou          #+#    #+#             */
-/*   Updated: 2026/12/14 19:29:10 by zzouhri          ###   ########.fr       */
+/*   Updated: 2026/12/16 11:17:53 by ykhaldou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,6 +94,8 @@ int	main(int ac, char **av)
 		return (0);
 	// temp printing to verify parsing
 	set_ranks(&ps);
+	compute_disorder(&ps);
+	pick_class(&ps);
 	print_parse(ps);
 	printf("inversions %lu / pairs %lu\n", ps.inversions, ps.pairs);
 	test_ops(&ps);

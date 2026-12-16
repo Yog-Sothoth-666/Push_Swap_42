@@ -6,7 +6,7 @@
 /*   By: ykhaldou <ykhaldou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 18:56:24 by zzouhri           #+#    #+#             */
-/*   Updated: 2026/12/16 10:53:48 by ykhaldou         ###   ########.fr       */
+/*   Updated: 2026/12/16 12:27:30 by ykhaldou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,4 +72,23 @@ void	compute_disorder(t_ps *ps)
 		i++;
 		i_node = i_node->next;
 	}
+}
+
+void	pick_class(t_ps *ps)
+{
+	if (ps->strategy == STRAT_ADAPTIVE)
+	{
+		if (ps->inversions < 0.2 * ps->pairs)
+			ps->class = CLASS_N2;
+		else if (ps->inversions < 0.5 * ps->pairs)
+			ps->class = CLASS_NSQRTN;
+		else
+			ps->class = CLASS_NLOGN;
+	}
+	else if (ps->strategy == STRAT_SIMPLE)
+		ps->class = CLASS_N2;
+	else if (ps->strategy == STRAT_MEDIUM)
+		ps->class = CLASS_NSQRTN;
+	else if (ps->strategy == STRAT_COMPLEX)
+		ps->class = CLASS_NLOGN;
 }

@@ -6,7 +6,7 @@
 /*   By: ykhaldou <ykhaldou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 17:01:15 by ykhaldou          #+#    #+#             */
-/*   Updated: 2026/12/16 10:59:05 by ykhaldou         ###   ########.fr       */
+/*   Updated: 2026/12/16 11:17:19 by ykhaldou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,6 +88,7 @@ void	ft_bzero(void *ptr, size_t n);
 void	error_exit(t_ps *ps);
 int		parse_args(int ac, char **av, t_ps *ps, int allow_flags);
 void	compute_disorder(t_ps *ps);
+void	pick_class(t_ps *ps);
 
 /* ----- */
 
