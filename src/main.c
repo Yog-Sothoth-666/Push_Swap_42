@@ -6,12 +6,12 @@
 /*   By: zzouhri <zzouhri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 18:10:08 by ykhaldou          #+#    #+#             */
-/*   Updated: 2026/12/16 19:19:20 by zzouhri          ###   ########.fr       */
+/*   Updated: 2026/12/17 13:03:36 by ykhaldou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/push_swap.h"
-//temporary stdio
+/* --------temp tests----------*/
 #include <stdio.h>
 
 void	print_parse(t_ps ps)
@@ -43,7 +43,7 @@ static void	show(char *name, t_stack *s)
 	i = 0;
 	while (i < s->size)
 	{
-		printf(" %d(r%d)", n->value, n->index);
+		printf(" %d (rank %d)\n", n->value, n->index);
 		n = n->next;
 		i++;
 	}
@@ -82,6 +82,21 @@ static void	show(char *name, t_stack *s)
 	printf("parse: %d %d %d %d\n",
 		op_parse(l1), op_parse(l2), op_parse(l3), op_parse(l4));
 }*/
+
+static void	run_strat(t_ps *ps)
+{
+	if (stack_is_sorted(&ps->a))
+	 	return ;
+	if (ps->a.size < 3)
+		strat_small(ps);
+	if (ps->class == CLASS_N2)
+		strat_simple(ps);
+	if (ps->class == CLASS_NSQRTN)
+		strat_chunk(ps);
+	if (ps->class == CLASS_NLOGN)
+		strat_radix(ps);
+}
+
 int	main(int ac, char **av)
 {
 	t_ps	ps;
@@ -92,15 +107,14 @@ int	main(int ac, char **av)
 	parse_args(ac, av, &ps, 1);
 	if (ps.a.size == 0)
 		return (0);
-	// temp printing to verify parsing
 	set_ranks(&ps);
+	show("\nPre sort :\n",&ps.a);
 	compute_disorder(&ps);
 	pick_class(&ps);
-	print_parse(ps);
-	printf("inversions %lu / pairs %lu\n", ps.inversions, ps.pairs);
+	//print_parse(ps);
 	//test_ops(&ps);
-	strat_chunk(&ps);
-	show("THIS IS A :",&ps.a);
+	run_strat(&ps);
+	show("\nAfter sort :\n",&ps.a);
 
 	stack_clear(&ps.a);
 	stack_clear(&ps.b);

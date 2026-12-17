@@ -6,7 +6,7 @@
 /*   By: zzouhri <zzouhri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 17:01:15 by ykhaldou          #+#    #+#             */
-/*   Updated: 2026/12/16 18:51:46 by zzouhri          ###   ########.fr       */
+/*   Updated: 2026/12/17 12:41:45 by ykhaldou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,6 +89,9 @@ void	error_exit(t_ps *ps);
 int		parse_args(int ac, char **av, t_ps *ps, int allow_flags);
 void	compute_disorder(t_ps *ps);
 void	pick_class(t_ps *ps);
+void	strat_small(t_ps *ps);
+void	strat_simple(t_ps *ps);
+void	strat_radix(t_ps *ps);
 
 /* ----- */
 
